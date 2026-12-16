@@ -1,12 +1,11 @@
 import prisma from "@/lib/prisma"
 import { NextResponse } from "next/server"
 import bcrypt from "bcryptjs"
+import { sanitizeUser } from "@/lib/auth"
 
 export async function POST(request) {
   try {
     const data = await request.json()
-    console.log("Payload is", data)
-
     // Validate required fields
     if (!data.name || !data.email || !data.password) {
       return NextResponse.json(
@@ -51,16 +50,12 @@ export async function POST(request) {
         province: null,
         zipcode: null,
         image: null,
-        cardName: null,
-        cardNumber: null,
-        cardExpiry: null,
-        cardCvc: null,
         phoneNo: '',
       },
     })
 
     // Remove the password from the response for security
-    const { password, ...userWithoutPassword } = newUser
+    const userWithoutPassword = sanitizeUser(newUser)
 
     return NextResponse.json({
       success: true,

@@ -1,15 +1,19 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
 
 export async function POST(request) {
     try {
+        const session = await getSession(request);
+        if (!session || !["customer", "seller"].includes(session.role)) {
+            return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+        }
         const data = await request.json();
-        console.log("Payload is:", data);
 
         const auctionId = parseInt(data.auctionId, 10);
 
         // Validate input
-        if (!auctionId || !data.userId) {
+        if (!auctionId) {
             return NextResponse.json(
                 { success: false, message: "Invalid input data" },
                 { status: 400 }
@@ -31,7 +35,7 @@ export async function POST(request) {
         // Check if the user is already watching this auction
         const existingWatch = await prisma.watching.findFirst({
             where: {
-                userId: data.userId,
+                userId: Number(session.id),
                 auctionId: auctionId,
             },
         });
@@ -51,7 +55,7 @@ export async function POST(request) {
         // Add to watching
         const newWatch = await prisma.watching.create({
             data: {
-                userId: data.userId,
+                userId: Number(session.id),
                 auctionId: auctionId,
             },
         });
@@ -70,9 +74,15 @@ export async function POST(request) {
     }
 }
 
-export async function GET() {
+export async function GET(request) {
     try {
-        const allWatching = await prisma.watching.findMany();
+        const session = await getSession(request);
+        if (!session) {
+            return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+        }
+        const allWatching = await prisma.watching.findMany({
+            where: session.role === "admin" ? undefined : { userId: Number(session.id) },
+        });
 
         return NextResponse.json(
             { success: true, data: allWatching },

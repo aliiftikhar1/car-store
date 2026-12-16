@@ -31,10 +31,6 @@ model User {
   country     String?
   province    String?
   zipcode     String?
-  cardName    String?
-  cardNumber  String?
-  cardExpiry  String?
-  cardCvc     String?
   password    String
   type        String
   status      String

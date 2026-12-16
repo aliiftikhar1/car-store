@@ -27,9 +27,7 @@ export default function Description({data}) {
         </div>
         <div className="mt-5  w-full flex flex-col">
         {data?.CarSubmission?.description ? (
-          <div
-            dangerouslySetInnerHTML={{ __html: data.CarSubmission.description }}
-          ></div>
+          <div className="whitespace-pre-wrap">{data.CarSubmission.description}</div>
         ) : (
           <p>No highlights available.</p>
         )}

@@ -5,7 +5,23 @@ export async function GET() {
   try {
     const response = await prisma.Bidding.findMany({
         include: {
-            User: true,
+            User: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    username: true,
+                    phoneNo: true,
+                    type: true,
+                    status: true,
+                    verified: true,
+                    address: true,
+                    city: true,
+                    province: true,
+                    country: true,
+                    zipcode: true,
+                },
+            },
             Auction: true,
             CarSubmission: {
                 include: {

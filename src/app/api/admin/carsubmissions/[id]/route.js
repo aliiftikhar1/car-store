@@ -1,8 +1,10 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
 
 export async function PUT(request, { params }) {
     const id = parseInt(params.id);
+    const session = await getSession(request);
 
     if (isNaN(id)) {
         return NextResponse.json(
@@ -20,8 +22,6 @@ export async function PUT(request, { params }) {
             { status: 400 }
         );
     }
-
-    console.log("data is ", data);
 
     const {
         firstname,
@@ -69,6 +69,12 @@ export async function PUT(request, { params }) {
                 { status: 404 }
             );
         }
+        if (session.role === "seller" && submission.sellerId !== Number(session.id)) {
+            return NextResponse.json(
+                { success: false, message: "Forbidden" },
+                { status: 403 }
+            );
+        }
         if (submission.status === 'in_auction') {
             const updatedSubmission = await prisma.CarSubmission.update({
                 where: { id },
@@ -91,7 +97,7 @@ export async function PUT(request, { params }) {
                     description,
                     highlights,
                     specs,
-                    review,
+                    review: session.role === "admin" ? review : undefined,
                     // brand,
                     category,
                     bodyType,
@@ -152,7 +158,7 @@ export async function PUT(request, { params }) {
                     fuelType,
                     exteriorColor,
                     condition,
-                    status,
+                    status: session.role === "admin" ? status : undefined,
                     reserved: reserved === 'True' ? true : false,
                     reservedPrice: parseInt(reservedPrice),
                     webSlug

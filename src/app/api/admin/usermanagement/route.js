@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import { sanitizeUser } from "@/lib/auth";
 
 export async function POST(request) {
     try {
@@ -14,8 +15,6 @@ export async function POST(request) {
             }, { status: 400 });
         }
 
-        console.log("Received payload:", data);
-
         // Check if email already exists
         const existingUser = await prisma.user.findUnique({
             where: {
@@ -24,7 +23,6 @@ export async function POST(request) {
         });
 
         if (existingUser) {
-            console.log("Email already exists:", data.email);
             return NextResponse.json({
                 success: false,
                 message: "This email is already registered.",
@@ -37,7 +35,6 @@ export async function POST(request) {
         });
 
         if (existingUsername) {
-            console.log("username already exists:", data.username);
             return NextResponse.json({
                 success: false,
                 message: "This username is already registered.",
@@ -68,12 +65,10 @@ export async function POST(request) {
             },
         });
 
-        console.log("User created successfully:", newUser);
-
         return NextResponse.json({
             success: true,
             message: "User created successfully.",
-            data: newUser,
+            data: sanitizeUser(newUser),
         });
     } catch (error) {
         console.error("Error creating user:", error.message);
@@ -87,8 +82,7 @@ export async function POST(request) {
 
 export async function GET() {
     try {
-        const users = await prisma.user.findMany();
-        console.log("Fetched users:", users);
+        const users = (await prisma.user.findMany()).map(sanitizeUser);
 
         return NextResponse.json({
             success: true,

@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import bcrypt from 'bcryptjs';
+import { sanitizeUser } from "@/lib/auth";
 
 export async function GET(request,{params}) {
     try {
@@ -13,7 +14,7 @@ export async function GET(request,{params}) {
         return NextResponse.json({
             success: true,
             message: "User Fetched successfully",
-            data: deletedUser,
+            data: sanitizeUser(deletedUser),
         });
     } catch (e) {
         console.error("Error is", e);
@@ -30,7 +31,6 @@ export async function PUT(request,{params}) {
     try {
         const id = await params.id;
         const data = await request.json();
-        console.log("Payload is : ",id,data);
         
         let hashedPassword = undefined;
         if (data.password) {
@@ -63,7 +63,7 @@ export async function PUT(request,{params}) {
         return NextResponse.json({
             success: true,
             message: "User updated successfully",
-            data: updatedUser,
+            data: sanitizeUser(updatedUser),
         });
     } catch (e) {
         console.error("Error is", e);
@@ -86,7 +86,7 @@ export async function DELETE(request,{params}) {
         return NextResponse.json({
             success: true,
             message: "User deleted successfully",
-            data: deletedUser,
+            data: sanitizeUser(deletedUser),
         });
     } catch (e) {
         console.error("Error is", e);

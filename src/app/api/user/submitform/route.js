@@ -1,12 +1,16 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
 
 const MAX_RETRIES = 3; // Number of retries for failed image uploads
 
 export async function POST(request) {
     try {
+        const session = await getSession(request);
+        if (!session || session.role !== "seller") {
+            return NextResponse.json({ success: false, message: "Seller authentication required" }, { status: 401 });
+        }
         const data = await request.json();
-        console.log("Payload is:", data);
 
         const {
             firstName,
@@ -69,7 +73,7 @@ export async function POST(request) {
                 exteriorColor,
                 condition,
                 status: "Pending",
-                sellerId, // Replace with actual seller ID
+                sellerId: Number(session.id),
                 reserved: reserved==='True'?true:false,
                 reservedPrice:parseInt(reservedPrice),
             },

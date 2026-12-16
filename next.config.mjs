@@ -1,8 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // output: 'export',
-   images: {
-    domains: ['46.202.130.158','localhost','www.getcarbuydirect.com'], // Add the IP address here
+  images: {
+    remotePatterns: [
+      { hostname: "46.202.130.158", pathname: "/**" },
+      { hostname: "localhost", pathname: "/**" },
+      { hostname: "www.getcarbuydirect.com", pathname: "/**" },
+    ],
   },
 };
   

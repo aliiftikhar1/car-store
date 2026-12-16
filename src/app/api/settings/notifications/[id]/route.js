@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma"; // Ensure Prisma is properly set up
+import { getSession } from "@/lib/auth";
 
 // ✅ GET: Fetch notification settings for a user
 export async function GET(req, { params }) {
@@ -10,6 +11,13 @@ export async function GET(req, { params }) {
   }
 
   try {
+    const session = await getSession(req);
+    if (!session) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+    if (session.role !== "admin" && session.id !== String(id)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
     const record = await prisma.emailsReceiverList.findUnique({
       where: { userId: parseInt(id) },
     });
@@ -34,13 +42,20 @@ export async function GET(req, { params }) {
 // ✅ POST: Update or create notification settings
 export async function POST(req, { params }) {
   const { id } = params;
-  const { getEmails } = await req.json(); // Expecting { getEmails: true/false }
+  const { getEmails } = await req.json();
 
   if (!id) {
     return NextResponse.json({ error: "User ID is required" }, { status: 400 });
   }
 
   try {
+    const session = await getSession(req);
+    if (!session) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+    if (session.role !== "admin" && session.id !== String(id)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
     const updatedRecord = await prisma.emailsReceiverList.upsert({
       where: { userId: parseInt(id) },
       update: { getEmails },

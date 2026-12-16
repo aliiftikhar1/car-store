@@ -1,13 +1,12 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import bcrypt from 'bcryptjs';
+import { sanitizeUser } from "@/lib/auth";
 
 
 export async function POST(request) {
     try {
         const data = await request.json(); 
-        console.log("Payload is", data);
-
         const hashedPassword = await bcrypt.hash(data.password, 10);
 
         const newUser = await prisma.User.create({
@@ -26,7 +25,7 @@ export async function POST(request) {
         return NextResponse.json({
             success: true,
             message: "User created successfully",
-            data: newUser,
+            data: sanitizeUser(newUser),
         });
     } catch (e) {
         console.error("Error is", e);

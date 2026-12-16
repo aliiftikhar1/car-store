@@ -1,12 +1,11 @@
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
+import { sanitizeUser, setSessionCookie } from "@/lib/auth";
 
 export async function POST(request) {
     const data = await request.json();
     const { username, password } = data;
-    console.log("Payload is : ",data)
-
     try {
         const user = await prisma.user.findUnique({
             where: {
@@ -22,12 +21,12 @@ export async function POST(request) {
 
                 if(user.type==='admin'){
                 // You can return a success response with user info or a JWT token here
-                return NextResponse.json({
+                return setSessionCookie(NextResponse.json({
                     success: true,
                     message: "Login successful",
                     status: 200,
-                    user: user, // Optionally return user details or a token
-                });
+                    user: sanitizeUser(user),
+                }), user);
             }
             else{
                 return NextResponse.json({

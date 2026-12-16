@@ -25,10 +25,6 @@ export default function ProfilePage() {
     country: "",
     province: "",
     zipcode: "",
-    cardName: "",
-    cardNumber: "",
-    cardExpiry: "",
-    cardCvc: "",
     password: "",
     type: "",
     status: "",
@@ -190,38 +186,6 @@ export default function ProfilePage() {
             <div className="space-y-2">
               <Label htmlFor="country">Country</Label>
               <Input id="country" name="country" value={formData.country} onChange={handleChange} />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Payment Information</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="cardName">Name on Card</Label>
-              <Input id="cardName" name="cardName" value={formData.cardName} onChange={handleChange} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="cardNumber">Card Number</Label>
-                <Input id="cardNumber" name="cardNumber" value={formData.cardNumber} onChange={handleChange} />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="cardExpiry">Expiry Date</Label>
-                <Input
-                  id="cardExpiry"
-                  name="cardExpiry"
-                  placeholder="MM/YY"
-                  value={formData.cardExpiry}
-                  onChange={handleChange}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="cardCvc">CVC</Label>
-              <Input id="cardCvc" name="cardCvc" value={formData.cardCvc} onChange={handleChange} />
             </div>
           </CardContent>
         </Card>

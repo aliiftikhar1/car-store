@@ -1,14 +1,18 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
 
 export async function POST(request) {
   try {
+    const session = await getSession(request);
+    if (!session || !["customer", "seller"].includes(session.role)) {
+      return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+    }
     const data = await request.json();
-    console.log("Payload is:", data);
 
     const response = await prisma.bidding.create({
       data: {
-        userId: data.userId,
+        userId: Number(session.id),
         auctionId: data.auctionId,
         carId: data.carId,
         price: data.bidAmount,
@@ -28,10 +32,15 @@ export async function POST(request) {
 export async function GET(request) {
 
     try {
+      const session = await getSession(request);
+      if (!session) {
+        return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+      }
       const bid = await prisma.bidding.findMany({
+        ...(session.role === "admin" ? {} : { where: { userId: Number(session.id) } }),
         include:{
             Auction:true,
-            User:true,
+            User: { select: { id: true, name: true } },
             CarSubmission:true,
         }
       });

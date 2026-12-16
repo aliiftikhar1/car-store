@@ -1,11 +1,18 @@
 import { NextResponse } from "next/server"
 import prisma from "@/lib/prisma"
+import { getSession } from "@/lib/auth"
 
-export async function GET() {
+export async function GET(request, { params }) {
   try {
+    const session = await getSession(request)
+    if (session.role === "seller" && params.id !== session.id) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+    }
+
     const endedAuctions = await prisma.auction.findMany({
       where: {
         status: "ended",
+        ...(session.role === "seller" ? { sellerId: Number(session.id) } : {}),
       },
       include: {
         CarSubmission: {

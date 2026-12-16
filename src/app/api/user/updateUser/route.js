@@ -1,9 +1,24 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
+import { getSession, sanitizeUser } from "@/lib/auth";
+
 export async function POST(request) {
-    const data = await request.json()
-    console.log("Payload is ", data)
     try {
+        const session = await getSession(request);
+        if (!session) {
+            return NextResponse.json({ status: false, message: "Authentication required" }, { status: 401 });
+        }
+
+        const data = await request.json();
+        const userId = Number(data.id);
+        if (!Number.isInteger(userId) || userId < 1) {
+            return NextResponse.json({ status: false, message: "Invalid user ID" }, { status: 400 });
+        }
+        if (session.role !== "admin" && session.id !== String(userId)) {
+            return NextResponse.json({ status: false, message: "Forbidden" }, { status: 403 });
+        }
+
         let password
         if (data.password) {
             const hashedPassword = await bcrypt.hash(data.password, 10);
@@ -12,7 +27,7 @@ export async function POST(request) {
 
         const user = await prisma.user.update({
             where: {
-                id: data.id
+                id: userId
             }
             , data: {
                 name: data.name || undefined,
@@ -26,15 +41,14 @@ export async function POST(request) {
                 zipcode: data.zipcode || undefined,
                 password: password || undefined,
                 username: data.username || undefined,
-                cardName: data.cardName || undefined,
-                cardNumber: data.cardNumber || undefined,
-                cardExpiry: data.cardExpiry || undefined,
-                cardCvc: data.cardCvc || undefined,
                 updatedAt: new Date()
             }
         })
         if (user) {
-            return NextResponse.json({ status: true, user }, { status: 200 })
+            return NextResponse.json({
+                status: true,
+                user: sanitizeUser(user),
+            }, { status: 200 })
         } else {
             return NextResponse.json({ status: true, message: "user not exist" }, { status: 201 })
         }

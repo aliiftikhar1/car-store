@@ -43,12 +43,12 @@ export default function TabsSection({ data }) {
 
       <TabsContent value="description" className="mt-6">
         <h2 className="text-xl font-bold text-blue-800 mb-4">DESCRIPTION</h2>
-        <div dangerouslySetInnerHTML={{ __html: data.CarSubmission.description }}/>
+        <div className="whitespace-pre-wrap">{data.CarSubmission.description}</div>
       </TabsContent>
 
       <TabsContent value="hightlights" className="mt-6">
         <h2 className="text-xl font-bold text-blue-800 mb-4">Higlights</h2>
-          <div dangerouslySetInnerHTML={{ __html: data.CarSubmission.highlights }}/>
+          <div className="whitespace-pre-wrap">{data.CarSubmission.highlights}</div>
       </TabsContent>
 
       <TabsContent value="inspection" className="mt-6">

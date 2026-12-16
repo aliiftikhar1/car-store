@@ -1,14 +1,22 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
 
 // GET: Fetch a bid by ID
 export async function GET(request, { params }) {
   const { id } = params;
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+    }
     const bid = await prisma.bidding.findUnique({
       where: { id: parseInt(id) },
     });
 
+    if (bid && session.role !== "admin" && bid.userId !== Number(session.id)) {
+      return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
+    }
     if (!bid) {
       return NextResponse.json(
         { success: false, message: "Bid not found" },
@@ -29,6 +37,17 @@ export async function GET(request, { params }) {
 export async function PUT(request, { params }) {
   const { id } = params;
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+    }
+    const bid = await prisma.bidding.findUnique({ where: { id: parseInt(id) } });
+    if (!bid) {
+      return NextResponse.json({ success: false, message: "Bid not found" }, { status: 404 });
+    }
+    if (session.role !== "admin" && bid.userId !== Number(session.id)) {
+      return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
+    }
     const data = await request.json();
 
     const updatedBid = await prisma.bidding.update({
@@ -52,6 +71,17 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
   const { id } = params;
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json({ success: false, message: "Authentication required" }, { status: 401 });
+    }
+    const bid = await prisma.bidding.findUnique({ where: { id: parseInt(id) } });
+    if (!bid) {
+      return NextResponse.json({ success: false, message: "Bid not found" }, { status: 404 });
+    }
+    if (session.role !== "admin" && bid.userId !== Number(session.id)) {
+      return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
+    }
     await prisma.bidding.delete({
       where: { id: parseInt(id) },
     });

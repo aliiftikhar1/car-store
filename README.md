@@ -16,6 +16,13 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Environment variables
+
+Copy `.env.example` to `.env` and set `DATABASE_URL` and a randomly generated
+`AUTH_SECRET` of at least 32 characters. Keep `.env` out of version control.
+Previously exposed database and email credentials must be revoked and rotated;
+removing them from the current checkout does not remove them from Git history.
+
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.

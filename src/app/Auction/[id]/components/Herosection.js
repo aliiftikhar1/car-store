@@ -53,7 +53,7 @@ export default function HeroSection({ data, triggerfetch }) {
     }
   }, [userid, handler]);
 
-  const isEligible = user?.cardName && user?.cardNumber && user?.cardExpiry && user?.cardCvc;
+  const isEligible = Boolean(user?.username && user?.phoneNo);
 
   const handlePlaceBid = () => {
     if (!user) {

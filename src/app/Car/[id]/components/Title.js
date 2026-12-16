@@ -38,7 +38,7 @@ export default function Title({ data }) {
     }
   }, [userid,handler]);
 
-  const isEligible = user?.cardName && user?.cardNumber && user?.cardExpiry && user?.cardCvc;
+  const isEligible = Boolean(user?.username && user?.phoneNo);
 
   const handlePlaceBid = () => {
     if (!user) {

@@ -270,33 +270,6 @@ export default function BiddingsTable() {
                             </TableRow>
                           </TableBody>
                         </Table>
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead colSpan={2} className="text-lg font-semibold">
-                                Card Information
-                              </TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            <TableRow>
-                              <TableCell className="font-medium">Card Name</TableCell>
-                              <TableCell>{bidding.User.cardName}</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell className="font-medium">Card Number</TableCell>
-                              <TableCell>{bidding.User.cardNumber ? bidding.User.cardNumber : "N/A"}</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell className="font-medium">Card Expiry</TableCell>
-                              <TableCell>{bidding.User.cardExpiry}</TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell className="font-medium">Card CVC</TableCell>
-                              <TableCell>{bidding.User.cardCvc ? bidding.User.cardCvc : "N/A"}</TableCell>
-                            </TableRow>
-                          </TableBody>
-                        </Table>
                       </div>
                       <div className="space-y-4">
                         <Table>

@@ -396,29 +396,23 @@ export default function AdminCarSubmissions() {
 
               <div>
                 <Label htmlFor="description">Description</Label>
-                <div
-                  id="description"
-                  className="mt-1 p-2 border rounded-md"
-                  dangerouslySetInnerHTML={{ __html: selectedSubmission.description }}
-                />
+                <div id="description" className="mt-1 p-2 border rounded-md whitespace-pre-wrap">
+                  {selectedSubmission.description}
+                </div>
               </div>
 
               <div>
                 <Label htmlFor="highlights">Highlights</Label>
-                <div
-                  id="highlights"
-                  className="mt-1 p-2 border rounded-md"
-                  dangerouslySetInnerHTML={{ __html: selectedSubmission.highlights }}
-                />
+                <div id="highlights" className="mt-1 p-2 border rounded-md whitespace-pre-wrap">
+                  {selectedSubmission.highlights}
+                </div>
               </div>
 
               <div>
                 <Label htmlFor="notes">Notes</Label>
-                <div
-                  id="notes"
-                  className="mt-1 p-2 border rounded-md"
-                  dangerouslySetInnerHTML={{ __html: selectedSubmission.notes }}
-                />
+                <div id="notes" className="mt-1 p-2 border rounded-md whitespace-pre-wrap">
+                  {selectedSubmission.notes}
+                </div>
               </div>
 
               {selectedSubmission.review && (

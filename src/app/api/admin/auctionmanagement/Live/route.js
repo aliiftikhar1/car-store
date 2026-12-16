@@ -7,16 +7,14 @@ export async function GET(request){
             where:{
                 status:"Live"
             },
-                include: {
-                  CarSubmission: {
-                    include: {
-                      User: {
-                        select: {
-                          name: true,
-                        },
-                      },
-                      Brand:true,
-                    },
+                select: {
+                  id: true,
+                  endDate: true,
+                  status: true,
+                  Bids: {
+                    orderBy: { createdAt: "desc" },
+                    take: 1,
+                    select: { price: true, currency: true },
                   },
                 },
                 orderBy: {

@@ -21,7 +21,8 @@ export default function NavBar() {
         setDropdownOpen(!dropdownOpen);
     };
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
+        await fetch("/api/admin/logout", { method: "POST" });
         localStorage.removeItem("adminDetails");
         window.location.replace('/Login');
     };

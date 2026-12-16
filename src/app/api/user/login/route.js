@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
+import { sanitizeUser, setSessionCookie } from "@/lib/auth";
 
 export async function POST(request) {
     const data = await request.json();
@@ -19,12 +20,12 @@ export async function POST(request) {
             
             if (isPasswordValid) {
                 // You can return a success response with user info or a JWT token here
-                return NextResponse.json({
+                return setSessionCookie(NextResponse.json({
                     success: true,
                     message: "Login successful",
                     status: 200,
-                    user: user, // Optionally return user details or a token
-                });
+                    user: sanitizeUser(user),
+                }), user);
             } else {
                 return NextResponse.json({
                     success: false,

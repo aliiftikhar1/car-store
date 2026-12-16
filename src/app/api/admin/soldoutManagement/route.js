@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const response = await prisma.Sold.findMany({
         include:{
-            User:true,
+            User: { select: { id: true, name: true, email: true } },
             Auction:{
                 include:{
                     CarSubmission:{

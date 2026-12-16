@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Eye, EyeOff, Lock, User } from "lucide-react"
 
@@ -12,14 +12,6 @@ export default function AdvancedAdminLoginPage() {
   const [error, setError] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
-
-  useEffect(() => {
-    // Check if admin details exist in localStorage and redirect if already logged in
-    const adminDetails = localStorage.getItem("adminDetails")
-    if (adminDetails) {
-      router.push("/Admin")
-    }
-  }, [])
 
   const handleSubmit = async (e) => {
     e.preventDefault()

@@ -30,7 +30,14 @@ export async function GET(request, { params }) {
                         createdAt: "desc",
                     },
                     include: {
-                        User: true
+                        User: {
+                            select: {
+                                id: true,
+                                name: true,
+                                username: true,
+                                image: true,
+                            },
+                        }
                     }
                 },
             }

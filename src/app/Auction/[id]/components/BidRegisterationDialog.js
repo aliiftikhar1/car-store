@@ -17,16 +17,12 @@ export default function BidRegistrationForm({setHandler,setIsDialogOpen}) {
   const [formData, setFormData] = useState({
     id : userdetails?.id || "",
     username: userdetails?.username || "",
-    cardName: userdetails?.cardName || "",
     phoneNo: userdetails?.phoneNo || "",
     address: userdetails?.address || "",
     city: userdetails?.city || "",
     country: userdetails?.country || "Pakistan",
     province: userdetails?.province || "",
     zipcode: userdetails?.zipcode || "",
-    cardNumber: "",
-    cardExpiry: "",
-    cardCvc: "",
   });
 
   const handleInputChange = (e) => {
@@ -100,27 +96,6 @@ console.log("Response is",response)
 
       <CardContent className="space-y-6 pt-6">
         <div className="space-y-4">
-          <Input
-            id="cardName"
-            placeholder="Card Name"
-            defaultValue={formData.cardName}
-            onChange={handleInputChange}
-          />
-
-          <div className="grid grid-cols-3 gap-2">
-            <Input
-              id="cardNumber"
-              placeholder="Card Number"
-              onChange={handleInputChange}
-            />
-            <Input
-              id="cardExpiry"
-              placeholder="MM / YY"
-              onChange={handleInputChange}
-            />
-            <Input id="cardCvc" placeholder="CVC" onChange={handleInputChange} />
-          </div>
-
           <div className="w-full gap-2">
             <Input
               id="phoneNo"
